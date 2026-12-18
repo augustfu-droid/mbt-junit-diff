@@ -6,19 +6,51 @@ import {
 }
 
 // Values
+pub fn apply_waivers(DiffReport, Array[WaiverRule], String) -> WaiverResult
+
+pub fn cluster_failures(TestReport) -> Array[FailureCluster]
+
+pub fn compute_latency_stats(Array[TestReport]) -> Array[LatencyStat]
+
+pub fn detect_latency_anomalies(Array[TestReport], TestReport, Int32) -> Array[LatencyAnomaly]
+
 pub fn diff_reports(TestReport, TestReport, GatePolicy) -> DiffReport
 
 pub fn evaluate_gate(DiffReport, TestReport, GatePolicy) -> GateVerdict
 
+pub fn evaluate_gate_with_waivers(WaiverResult, TestReport, GatePolicy, Bool) -> GateVerdict
+
 pub fn flaky_summary(Array[TestReport]) -> Array[FlakyEntry]
+
+pub fn fnv1a_hex(String) -> String
+
+pub fn glob_match(String, String) -> Bool
+
+pub fn jaccard_similarity_pct(String, String) -> Int32
+
+pub fn normalize_trace(String) -> String
+
+pub fn parse_auto(String) -> Result[TestReport, ParseError]
+
+pub fn parse_ctrf(String) -> Result[TestReport, ParseError]
+
+pub fn parse_go_test_json(String) -> Result[TestReport, ParseError]
+
+pub fn parse_json(String) -> Result[JsonVal, ParseError]
 
 pub fn parse_junit(String) -> Result[TestReport, ParseError]
 
 pub fn parse_tap(String) -> Result[TestReport, ParseError]
 
+pub fn render_github_annotations(DiffReport, GateVerdict) -> String
+
+pub fn render_html_report(DiffReport, GateVerdict, Array[FlakyEntry], Array[FailureCluster], Array[LatencyStat]) -> String
+
 pub fn render_json(DiffReport, GateVerdict, Array[FlakyEntry]) -> String
 
 pub fn render_markdown(DiffReport, GateVerdict, Array[FlakyEntry]) -> String
+
+pub fn render_sarif(DiffReport, Array[FailureCluster]) -> String
 
 // Errors
 
@@ -74,6 +106,15 @@ pub(all) struct DiffReport {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct FailureCluster {
+  fingerprint : String
+  signature : String
+  count : Int32
+  test_keys : Array[String]
+  sample_detail : String
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct FlakyEntry {
   key : String
   runs : Int32
@@ -98,6 +139,41 @@ pub(all) struct GateVerdict {
   passed : Bool
   exit_code : Int32
   reasons : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum JsonVal {
+  JNull
+  JBool(Bool)
+  JNum(String)
+  JStr(String)
+  JArr(Array[JsonVal])
+  JObj(Map[String, JsonVal])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LatencyAnomaly {
+  key : String
+  current_ms : Int32
+  p50_ms : Int32
+  p95_ms : Int32
+  iqr_upper_ms : Int32
+  ratio_pct : Int32
+  reason : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LatencyStat {
+  key : String
+  samples : Int32
+  min_ms : Int32
+  p50_ms : Int32
+  p90_ms : Int32
+  p95_ms : Int32
+  p99_ms : Int32
+  max_ms : Int32
+  mean_ms : Int32
+  iqr_upper_ms : Int32
 }
 
 #derive(Eq, @debug.Debug)
@@ -134,6 +210,21 @@ pub(all) struct TestReport {
   cases : Array[TestCase]
 }
 pub fn TestReport::counts(Self) -> ReportCounts
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WaiverResult {
+  effective_diff : DiffReport
+  waived_keys : Array[String]
+  expired_rules : Array[WaiverRule]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WaiverRule {
+  pattern : String
+  owner : String
+  reason : String
+  expires_date : String
+}
 
 // Type aliases
 

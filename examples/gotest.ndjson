@@ -1,0 +1,6 @@
+{"Action":"run","Package":"example.com/auth","Test":"TestToken"}
+{"Action":"run","Package":"example.com/pay","Test":"TestCharge"}
+{"Action":"output","Package":"example.com/pay","Test":"TestCharge","Output":"    pay_test.go:42: expected 200, got 502\n"}
+{"Action":"pass","Package":"example.com/auth","Test":"TestToken","Elapsed":0.015}
+{"Action":"fail","Package":"example.com/pay","Test":"TestCharge","Elapsed":0.125}
+{"Action":"fail","Package":"example.com/pay","Elapsed":0.13}
