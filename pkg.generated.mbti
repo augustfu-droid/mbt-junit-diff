@@ -6,11 +6,19 @@ import {
 }
 
 // Values
+pub fn cluster_failures(TestReport) -> Array[FailureCluster]
+
 pub fn diff_reports(TestReport, TestReport, GatePolicy) -> DiffReport
 
 pub fn evaluate_gate(DiffReport, TestReport, GatePolicy) -> GateVerdict
 
 pub fn flaky_summary(Array[TestReport]) -> Array[FlakyEntry]
+
+pub fn fnv1a_hex(String) -> String
+
+pub fn jaccard_similarity_pct(String, String) -> Int32
+
+pub fn normalize_trace(String) -> String
 
 pub fn parse_auto(String) -> Result[TestReport, ParseError]
 
@@ -79,6 +87,15 @@ pub(all) struct DiffReport {
   current_total : Int32
   entries : Array[DiffEntry]
   counts : DiffCounts
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FailureCluster {
+  fingerprint : String
+  signature : String
+  count : Int32
+  test_keys : Array[String]
+  sample_detail : String
 }
 
 #derive(Eq, @debug.Debug)
