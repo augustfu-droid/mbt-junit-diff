@@ -1,0 +1,10 @@
+{
+  "results": {
+    "tool": { "name": "vitest" },
+    "tests": [
+      { "name": "adds_tax", "suite": "billing", "status": "passed", "duration": 18 },
+      { "name": "rejects_expired_card", "suite": "billing", "filePath": "billing/pay.spec.ts", "status": "failed", "duration": 44, "message": "expected 402, got 500" },
+      { "name": "legacy_checkout", "suite": "billing", "status": "skipped", "duration": 0 }
+    ]
+  }
+}

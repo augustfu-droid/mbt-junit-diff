@@ -22,13 +22,17 @@ jobs:
       - name: moon check
         run: moon check --deny-warn
 
-      - name: format diff
+      - name: interface & format diff
         run: |
+          moon info
           moon fmt
           git diff --exit-code
 
-      - name: moon test
-        run: moon test
+      - name: moon test (wasm)
+        run: moon test --target wasm
+
+      - name: moon test (js)
+        run: moon test --target js
 
       - name: run demo cli
         run: moon run cmd/main
