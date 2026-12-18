@@ -6,6 +6,19 @@ import {
 }
 
 // Values
+pub fn diff_reports(TestReport, TestReport, GatePolicy) -> DiffReport
+
+pub fn evaluate_gate(DiffReport, TestReport, GatePolicy) -> GateVerdict
+
+pub fn flaky_summary(Array[TestReport]) -> Array[FlakyEntry]
+
+pub fn parse_junit(String) -> Result[TestReport, ParseError]
+
+pub fn parse_tap(String) -> Result[TestReport, ParseError]
+
+pub fn render_json(DiffReport, GateVerdict, Array[FlakyEntry]) -> String
+
+pub fn render_markdown(DiffReport, GateVerdict, Array[FlakyEntry]) -> String
 
 // Errors
 
@@ -16,6 +29,75 @@ pub(all) enum CaseStatus {
   Failed(String)
   Errored(String)
   Skipped(String)
+}
+pub fn CaseStatus::detail(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DiffCounts {
+  new_failures : Int32
+  fixed : Int32
+  existing_failures : Int32
+  new_skipped : Int32
+  added_passed : Int32
+  removed : Int32
+  slowdowns : Int32
+  unchanged_passed : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DiffEntry {
+  key : String
+  kind : DiffKind
+  baseline_ms : Int32
+  current_ms : Int32
+  detail : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DiffKind {
+  NewFailure
+  Fixed
+  ExistingFailure
+  NewSkipped
+  AddedPassed
+  Removed
+  Slowdown
+  UnchangedPassed
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DiffReport {
+  baseline_total : Int32
+  current_total : Int32
+  entries : Array[DiffEntry]
+  counts : DiffCounts
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FlakyEntry {
+  key : String
+  runs : Int32
+  passes : Int32
+  failures : Int32
+  skipped : Int32
+  flake_rate_pct : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GatePolicy {
+  max_new_failures : Int32
+  max_total_failures : Int32
+  max_slowdown_pct : Int32
+  min_slowdown_ms : Int32
+  fail_on_removed : Bool
+}
+pub fn GatePolicy::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GateVerdict {
+  passed : Bool
+  exit_code : Int32
+  reasons : Array[String]
 }
 
 #derive(Eq, @debug.Debug)
@@ -43,6 +125,7 @@ pub(all) struct TestCase {
   status : CaseStatus
 }
 pub fn TestCase::is_failure(Self) -> Bool
+pub fn TestCase::is_skipped(Self) -> Bool
 pub fn TestCase::key(Self) -> String
 
 #derive(Eq, @debug.Debug)
