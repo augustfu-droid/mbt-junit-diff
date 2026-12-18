@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn apply_waivers(DiffReport, Array[WaiverRule], String) -> WaiverResult
+
 pub fn cluster_failures(TestReport) -> Array[FailureCluster]
 
 pub fn compute_latency_stats(Array[TestReport]) -> Array[LatencyStat]
@@ -16,9 +18,13 @@ pub fn diff_reports(TestReport, TestReport, GatePolicy) -> DiffReport
 
 pub fn evaluate_gate(DiffReport, TestReport, GatePolicy) -> GateVerdict
 
+pub fn evaluate_gate_with_waivers(WaiverResult, TestReport, GatePolicy, Bool) -> GateVerdict
+
 pub fn flaky_summary(Array[TestReport]) -> Array[FlakyEntry]
 
 pub fn fnv1a_hex(String) -> String
+
+pub fn glob_match(String, String) -> Bool
 
 pub fn jaccard_similarity_pct(String, String) -> Int32
 
@@ -198,6 +204,21 @@ pub(all) struct TestReport {
   cases : Array[TestCase]
 }
 pub fn TestReport::counts(Self) -> ReportCounts
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WaiverResult {
+  effective_diff : DiffReport
+  waived_keys : Array[String]
+  expired_rules : Array[WaiverRule]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WaiverRule {
+  pattern : String
+  owner : String
+  reason : String
+  expires_date : String
+}
 
 // Type aliases
 
