@@ -1,0 +1,5 @@
+import {
+  "augustfu-droid/mbt-junit-diff" @lib,
+}
+
+pkgtype(kind: "executable")

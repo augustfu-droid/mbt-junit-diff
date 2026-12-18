@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "augustfu-droid/mbt-junit-diff"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CaseStatus {
+  Passed
+  Failed(String)
+  Errored(String)
+  Skipped(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParseError {
+  line : Int32
+  col : Int32
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ReportCounts {
+  total : Int32
+  passed : Int32
+  failed : Int32
+  errored : Int32
+  skipped : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TestCase {
+  suite : String
+  classname : String
+  name : String
+  time_ms : Int32
+  status : CaseStatus
+}
+pub fn TestCase::is_failure(Self) -> Bool
+pub fn TestCase::key(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TestReport {
+  format : String
+  cases : Array[TestCase]
+}
+pub fn TestReport::counts(Self) -> ReportCounts
+
+// Type aliases
+
+// Traits
