@@ -12,7 +12,11 @@ pub fn evaluate_gate(DiffReport, TestReport, GatePolicy) -> GateVerdict
 
 pub fn flaky_summary(Array[TestReport]) -> Array[FlakyEntry]
 
+pub fn parse_auto(String) -> Result[TestReport, ParseError]
+
 pub fn parse_ctrf(String) -> Result[TestReport, ParseError]
+
+pub fn parse_go_test_json(String) -> Result[TestReport, ParseError]
 
 pub fn parse_json(String) -> Result[JsonVal, ParseError]
 
