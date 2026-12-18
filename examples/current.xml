@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="checkout" tests="5">
+    <testcase classname="checkout.Cart" name="adds_item" time="0.014"/>
+    <testcase classname="checkout.Cart" name="applies_coupon" time="0.095"/>
+    <testcase classname="checkout.Pay" name="rejects_expired_card" time="0.045">
+      <failure message="expected 402, got 500"/>
+    </testcase>
+    <testcase classname="checkout.Pay" name="handles_retry" time="0.028"/>
+    <testcase classname="checkout.Tax" name="computes_vat" time="0.010"/>
+  </testsuite>
+</testsuites>

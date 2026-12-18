@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="checkout" tests="4">
+    <testcase classname="checkout.Cart" name="adds_item" time="0.012"/>
+    <testcase classname="checkout.Cart" name="applies_coupon" time="0.025"/>
+    <testcase classname="checkout.Pay" name="rejects_expired_card" time="0.040"/>
+    <testcase classname="checkout.Pay" name="handles_retry" time="0.030">
+      <failure message="timeout waiting for gateway"/>
+    </testcase>
+  </testsuite>
+</testsuites>

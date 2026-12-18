@@ -1,0 +1,10 @@
+TAP version 13
+1..4
+ok 1 - auth token refresh
+not ok 2 - webhook delivery retry
+  ---
+  message: "transient 503"
+  duration_ms: 140
+  ...
+ok 3 - legacy v1 endpoint # SKIP deprecated
+ok 4 - async batch export # TODO pending worker pool
