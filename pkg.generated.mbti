@@ -12,6 +12,10 @@ pub fn evaluate_gate(DiffReport, TestReport, GatePolicy) -> GateVerdict
 
 pub fn flaky_summary(Array[TestReport]) -> Array[FlakyEntry]
 
+pub fn parse_ctrf(String) -> Result[TestReport, ParseError]
+
+pub fn parse_json(String) -> Result[JsonVal, ParseError]
+
 pub fn parse_junit(String) -> Result[TestReport, ParseError]
 
 pub fn parse_tap(String) -> Result[TestReport, ParseError]
@@ -98,6 +102,16 @@ pub(all) struct GateVerdict {
   passed : Bool
   exit_code : Int32
   reasons : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum JsonVal {
+  JNull
+  JBool(Bool)
+  JNum(String)
+  JStr(String)
+  JArr(Array[JsonVal])
+  JObj(Map[String, JsonVal])
 }
 
 #derive(Eq, @debug.Debug)
