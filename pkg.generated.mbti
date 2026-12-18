@@ -42,9 +42,15 @@ pub fn parse_junit(String) -> Result[TestReport, ParseError]
 
 pub fn parse_tap(String) -> Result[TestReport, ParseError]
 
+pub fn render_github_annotations(DiffReport, GateVerdict) -> String
+
+pub fn render_html_report(DiffReport, GateVerdict, Array[FlakyEntry], Array[FailureCluster], Array[LatencyStat]) -> String
+
 pub fn render_json(DiffReport, GateVerdict, Array[FlakyEntry]) -> String
 
 pub fn render_markdown(DiffReport, GateVerdict, Array[FlakyEntry]) -> String
+
+pub fn render_sarif(DiffReport, Array[FailureCluster]) -> String
 
 // Errors
 
