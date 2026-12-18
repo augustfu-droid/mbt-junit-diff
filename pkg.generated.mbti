@@ -8,6 +8,10 @@ import {
 // Values
 pub fn cluster_failures(TestReport) -> Array[FailureCluster]
 
+pub fn compute_latency_stats(Array[TestReport]) -> Array[LatencyStat]
+
+pub fn detect_latency_anomalies(Array[TestReport], TestReport, Int32) -> Array[LatencyAnomaly]
+
 pub fn diff_reports(TestReport, TestReport, GatePolicy) -> DiffReport
 
 pub fn evaluate_gate(DiffReport, TestReport, GatePolicy) -> GateVerdict
@@ -133,6 +137,31 @@ pub(all) enum JsonVal {
   JStr(String)
   JArr(Array[JsonVal])
   JObj(Map[String, JsonVal])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LatencyAnomaly {
+  key : String
+  current_ms : Int32
+  p50_ms : Int32
+  p95_ms : Int32
+  iqr_upper_ms : Int32
+  ratio_pct : Int32
+  reason : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LatencyStat {
+  key : String
+  samples : Int32
+  min_ms : Int32
+  p50_ms : Int32
+  p90_ms : Int32
+  p95_ms : Int32
+  p99_ms : Int32
+  max_ms : Int32
+  mean_ms : Int32
+  iqr_upper_ms : Int32
 }
 
 #derive(Eq, @debug.Debug)
