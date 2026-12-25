@@ -36,6 +36,43 @@ fn is_slowdown(
 }
 
 ///|
+// Detect ambiguity within each run, so a suite rename alone retains the legacy key.
+fn collect_diff_suite_collisions(
+  cases : Array[TestCase],
+  ambiguous : Map[String, Bool],
+  reserved : Map[String, Bool],
+) -> Unit {
+  let first_suite : Map[String, String] = Map([])
+  for c in cases {
+    let k = c.key()
+    reserved[k] = true
+    match first_suite.get(k) {
+      Some(suite) => if suite != c.suite { ambiguous[k] = true }
+      None => first_suite[k] = c.suite
+    }
+  }
+}
+
+///|
+// Length-prefix both components, then avoid every legacy key in either run.
+// Extra leading '@' characters cannot collide with another encoded pair.
+fn diff_suite_key(
+  c : TestCase,
+  ambiguous : Map[String, Bool],
+  reserved : Map[String, Bool],
+) -> String {
+  let k = c.key()
+  if !ambiguous.contains(k) {
+    return k
+  }
+  let mut qualified = "@suite:\{c.suite.length()}:\{c.suite}:\{k.length()}:\{k}"
+  while reserved.contains(qualified) {
+    qualified = "@" + qualified
+  }
+  qualified
+}
+
+///|
 /// Compute a deterministic regression diff between `baseline` and `current` test reports.
 pub fn diff_reports(
   baseline : TestReport,
@@ -46,9 +83,13 @@ pub fn diff_reports(
   let cur_map : Map[String, TestCase] = Map([])
   let all_keys_set : Map[String, Bool] = Map([])
   let all_keys : Array[String] = []
+  let ambiguous : Map[String, Bool] = Map([])
+  let reserved : Map[String, Bool] = Map([])
+  collect_diff_suite_collisions(baseline.cases, ambiguous, reserved)
+  collect_diff_suite_collisions(current.cases, ambiguous, reserved)
 
   for c in baseline.cases {
-    let k = c.key()
+    let k = diff_suite_key(c, ambiguous, reserved)
     base_map[k] = c
     if !all_keys_set.contains(k) {
       all_keys_set[k] = true
@@ -56,7 +97,7 @@ pub fn diff_reports(
     }
   }
   for c in current.cases {
-    let k = c.key()
+    let k = diff_suite_key(c, ambiguous, reserved)
     cur_map[k] = c
     if !all_keys_set.contains(k) {
       all_keys_set[k] = true
